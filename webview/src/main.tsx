@@ -31,6 +31,7 @@ import {
 import { requestDependencyStatusUntilSettled, waitForBridge } from './utils/bridgeStartup';
 import type { UiFontConfig, CodeFontConfig } from './types/uiFontConfig';
 import { getFontSizeLevel, restoreFontSizeLevel } from './utils/fontSizePreference';
+import { installFontSizeWheelControl } from './utils/fontSizeWheelControl';
 
 // Silence noisy console output in production (including third-party libs).
 // console.error is preserved so ErrorBoundary and unhandled exceptions still
@@ -747,6 +748,9 @@ if (typeof window !== 'undefined') {
     else forceWebviewRepaint('tab-activated');
   };
 }
+
+// Ctrl+wheel steps the chat font-size level instead of Chromium's whole-page zoom.
+installFontSizeWheelControl();
 
 // Render the React application
 ReactDOM.createRoot(document.getElementById('app') as HTMLElement).render(
