@@ -34,7 +34,18 @@ if (!versionMatch) {
   process.exit(1);
 }
 
-const version = versionMatch[1];
+// A personal build overrides its version with plugin.version in the gitignored
+// local.properties (see build.gradle); the webview label must follow it so the build
+// is recognizable on the welcome screen.
+let version = versionMatch[1];
+const localPropertiesPath = path.join(projectRoot, 'local.properties');
+if (fs.existsSync(localPropertiesPath)) {
+  const override = fs.readFileSync(localPropertiesPath, 'utf8').match(/^plugin\.version\s*=\s*(.+)$/m);
+  if (override) {
+    version = override[1].trim();
+    console.log(`Using local plugin.version override: ${version}`);
+  }
+}
 console.log(`Found version: ${version}`);
 
 // Create the version file for the webview
